@@ -194,7 +194,13 @@ Docker, Kubernetes & OpenShift
             </a>
         </p>
 
-        {% if tiktok_note %}<p class="section-note">{{ tiktok_note }}</p>{% endif %}
+        {% if tiktok_note %}
+        <ul class="section-note">
+            {% for row in tiktok_note %}
+            <li><span>{{ row.label }}:</span> {{ row.value }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
 
         <div class="videos videos--vertical">
             {% for video in tiktok_projects %}

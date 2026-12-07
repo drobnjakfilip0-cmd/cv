@@ -443,16 +443,28 @@ body::after {
     transform: translateX(3px);
 }
 
-/* a line of context that sits under a section title */
+/* labelled rows of context that sit under a section title */
 .section-note {
     margin: -8px 0 16px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+
+    list-style: none;
 
     font-family: "Manrope", sans-serif;
     font-weight: 300;
     font-size: 0.8rem;
     letter-spacing: 0.3px;
 
-    color: rgba(255, 255, 255, 0.45);
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.section-note span {
+    font-weight: 500;
+
+    color: rgba(230, 215, 255, 0.78);
 }
 
 .project-group {

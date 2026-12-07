@@ -179,44 +179,24 @@ Docker, Kubernetes & OpenShift
 
         <div class="videos">
             {% for video in video_projects %}
-            <article class="video-card {% if not video.ready %}video-card--soon{% endif %}">
+                {% include "core/_video_card.html" %}
+            {% endfor %}
+        </div>
+    </div>
 
-                <div class="video-frame"
-                     {% if video.ready %}
-                     data-video
-                     data-source="{{ video.source }}"
-                     data-id="{{ video.youtube_id }}"
-                     data-src="{{ video.src }}"
-                     role="button"
-                     tabindex="0"
-                     aria-label="Play {{ video.title }}"
-                     {% endif %}>
+    <!-- TIKTOK -->
+    <div class="grid-tiktok">
+        <p class="section-title">
+            TikTok
+            <a class="section-link" href="https://tiktok.com/@{{ tiktok_handle }}" target="_blank" rel="noopener">
+                @{{ tiktok_handle }}
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+        </p>
 
-                    {% if video.poster %}
-                    <img class="video-poster"
-                         src="{{ video.poster }}"
-                         alt="{{ video.title }}"
-                         loading="lazy"
-                         decoding="async">
-                    {% else %}
-                    <div class="video-poster video-poster--empty" aria-hidden="true"></div>
-                    {% endif %}
-
-                    {% if video.ready %}
-                    <span class="video-play" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.54.84l9.2-6.5a1 1 0 0 0 0-1.68l-9.2-6.5A1 1 0 0 0 8 5.5z"/></svg>
-                    </span>
-                    {% else %}
-                    <span class="video-soon">Coming soon</span>
-                    {% endif %}
-                </div>
-
-                <div class="video-info">
-                    <h3>{{ video.title }}</h3>
-                    {% if video.meta %}<p>{{ video.meta }}</p>{% endif %}
-                </div>
-
-            </article>
+        <div class="videos videos--vertical">
+            {% for video in tiktok_projects %}
+                {% include "core/_video_card.html" with vertical=True %}
             {% endfor %}
         </div>
     </div>
@@ -321,6 +301,20 @@ document.querySelectorAll("[data-video]").forEach(frame => {
             iframe.title = frame.getAttribute("aria-label") || "Video";
             iframe.allow =
                 "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+            iframe.allowFullscreen = true;
+            iframe.loading = "lazy";
+            frame.replaceChildren(iframe);
+            return;
+        }
+
+        if (source === "tiktok" && frame.dataset.id) {
+            const iframe = document.createElement("iframe");
+            iframe.src =
+                "https://www.tiktok.com/player/v1/" +
+                encodeURIComponent(frame.dataset.id) +
+                "?autoplay=1&description=0&music_info=0&rel=0";
+            iframe.title = frame.getAttribute("aria-label") || "Video";
+            iframe.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
             iframe.allowFullscreen = true;
             iframe.loading = "lazy";
             frame.replaceChildren(iframe);

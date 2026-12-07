@@ -57,7 +57,7 @@ body::after {
     min-height: 90vh;
 
     display: grid;
-    grid-template-rows: 1fr auto auto;
+    grid-template-rows: 1fr auto auto auto;
 
     padding: 70px;
 
@@ -399,6 +399,50 @@ body::after {
         );
 }
 
+/* channel link that sits inside a section title, before the rule */
+.section-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 4px 12px;
+
+    border-radius: 999px;
+
+    font-size: 0.72rem;
+    letter-spacing: 1.2px;
+    text-transform: none;
+    text-decoration: none;
+    white-space: nowrap;
+
+    color: rgba(230, 215, 255, 0.75);
+
+    background: rgba(120, 80, 200, 0.12);
+    border: 1px solid rgba(160, 110, 255, 0.22);
+
+    transition: 0.25s ease;
+}
+
+.section-link svg {
+    width: 13px;
+    height: 13px;
+
+    transition: transform 0.25s ease;
+}
+
+.section-link:hover {
+    color: #fff;
+
+    background: rgba(160, 110, 255, 0.20);
+    border-color: rgba(34, 211, 238, 0.45);
+
+    box-shadow: 0 0 20px rgba(124, 58, 237, 0.18);
+}
+
+.section-link:hover svg {
+    transform: translateX(3px);
+}
+
 .project-group {
     display: flex;
     flex-direction: column;
@@ -621,6 +665,8 @@ body::after {
 }
 
 .video-poster--empty {
+    position: absolute;
+
     background:
         linear-gradient(
             145deg,
@@ -708,6 +754,47 @@ body::after {
     border: 1px solid rgba(160, 110, 255, 0.20);
 
     backdrop-filter: blur(10px);
+}
+
+/* VERTICAL (TIKTOK) CARDS */
+.grid-tiktok {
+    margin-top: 40px;
+}
+
+/* Portrait video is tall, so cap the card width — a 9:16 card stretched to a
+   third of the container would be ~700px high and swallow the page. */
+.videos--vertical {
+    grid-template-columns: repeat(auto-fit, minmax(170px, 240px));
+    justify-content: start;
+}
+
+.video-card--vertical .video-frame {
+    aspect-ratio: 9 / 16;
+}
+
+/* the branded tile shown when a platform serves no thumbnail */
+.video-poster--empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* platform mark sits in the corner so it never collides with the play button */
+.video-glyph {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+
+    width: 22px;
+    height: 22px;
+
+    color: rgba(216, 180, 254, 0.45);
+
+    transition: 0.3s ease;
+}
+
+.video-card:hover .video-glyph {
+    color: rgba(216, 180, 254, 0.8);
 }
 
 /* CARD FOOTER */
@@ -1096,9 +1183,17 @@ body::after {
         margin-top: 40px;
     }
 
+    .grid-tiktok {
+        margin-top: 32px;
+    }
+
     .videos {
         grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
         gap: 16px;
+    }
+
+    .videos--vertical {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 210px));
     }
 
     .section-title {
@@ -1114,9 +1209,26 @@ body::after {
         margin-top: 32px;
     }
 
+    .grid-tiktok {
+        margin-top: 26px;
+    }
+
     .videos {
         grid-template-columns: 1fr;
         gap: 14px;
+    }
+
+    /* three portrait cards stacked would be a very long scroll, so keep two
+       across and let the third wrap under them */
+    .videos--vertical {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        justify-content: stretch;
+        gap: 12px;
+    }
+
+    .section-link {
+        font-size: 0.66rem;
+        padding: 3px 10px;
     }
 
     .video-play {

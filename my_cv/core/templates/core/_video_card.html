@@ -1,0 +1,52 @@
+{% comment %}
+One video card. Ships only a poster (or a branded tile when the platform
+serves no thumbnail); the real player is built on click by the script in
+portfolio.html. Context: `video` (from _prepare_videos) and optional
+`vertical` for 9:16 TikTok cards.
+{% endcomment %}
+<article class="video-card {% if vertical %}video-card--vertical{% endif %} {% if not video.ready %}video-card--soon{% endif %}">
+
+    <div class="video-frame"
+         {% if video.ready %}
+         data-video
+         data-source="{{ video.source }}"
+         data-id="{% if video.source == 'tiktok' %}{{ video.tiktok_id }}{% else %}{{ video.youtube_id }}{% endif %}"
+         data-src="{{ video.src }}"
+         role="button"
+         tabindex="0"
+         aria-label="Play {{ video.title|default:'video' }}"
+         {% endif %}>
+
+        {% if video.poster %}
+        <img class="video-poster"
+             src="{{ video.poster }}"
+             alt="{{ video.title }}"
+             loading="lazy"
+             decoding="async">
+        {% else %}
+        <div class="video-poster video-poster--empty" aria-hidden="true">
+            {% if video.source == 'tiktok' %}
+            <svg class="video-glyph" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19.189 6.686a4.793 4.793 0 0 1-3.77-4.704h-3.227v13.548a2.896 2.896 0 1 1-2.896-2.896c.298 0 .584.045.854.127V9.486a6.122 6.122 0 0 0-.854-.061A6.123 6.123 0 1 0 15.82 15.55V8.692a8.018 8.018 0 0 0 4.77 1.57V6.686z"/>
+            </svg>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        {% if video.ready %}
+        <span class="video-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.54.84l9.2-6.5a1 1 0 0 0 0-1.68l-9.2-6.5A1 1 0 0 0 8 5.5z"/></svg>
+        </span>
+        {% else %}
+        <span class="video-soon">Coming soon</span>
+        {% endif %}
+    </div>
+
+    {% if video.title or video.meta %}
+    <div class="video-info">
+        {% if video.title %}<h3>{{ video.title }}</h3>{% endif %}
+        {% if video.meta %}<p>{{ video.meta }}</p>{% endif %}
+    </div>
+    {% endif %}
+
+</article>

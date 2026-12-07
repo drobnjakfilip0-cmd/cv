@@ -21,13 +21,19 @@ from django.shortcuts import render
 #                            Export at 1080p, H.264, ~8 Mbps for the web — a 4K
 #                            master is far too heavy to serve as a plain file.
 #
+#   "source": "tiktok"    -> set "tiktok_id" to the long number in the URL
+#                            (.../@sapijens7/video/7123456789012345678).
+#                            TikTok serves no predictable thumbnail URL, so a
+#                            card with no "poster" shows a branded tile instead
+#                            of a still; set "poster" to override it.
+#
 # "meta" is the small line under the title. Leave both ids empty and the card
 # renders as a tasteful "Coming soon" tile.
 # ---------------------------------------------------------------------------
 VIDEO_PROJECTS = [
     {
         "title": "searching for meaning",
-        "meta": "",
+        "meta": "4K · Premiere Pro",
         "source": "youtube",
         "youtube_id": "Q7v5ZmaztHI",
         "src": "",
@@ -35,7 +41,7 @@ VIDEO_PROJECTS = [
     },
     {
         "title": "under the streets of Munich",
-        "meta": "",
+        "meta": "4K · Premiere Pro",
         "source": "youtube",
         "youtube_id": "r10VwDJdUgE",
         "src": "",
@@ -43,10 +49,39 @@ VIDEO_PROJECTS = [
     },
     {
         "title": "solitude",
-        "meta": "",
+        "meta": "4K · Premiere Pro",
         "source": "youtube",
         "youtube_id": "RFh9nG1p0Ro",
         "src": "",
+        "poster": "",
+    },
+]
+
+
+# The three most-watched clips from the TikTok channel. Same click-to-load
+# behaviour as above; these render as vertical 9:16 cards.
+TIKTOK_HANDLE = "sapijens7"
+
+TIKTOK_PROJECTS = [
+    {
+        "title": "",
+        "meta": "",
+        "source": "tiktok",
+        "tiktok_id": "7633829243977239829",
+        "poster": "",
+    },
+    {
+        "title": "",
+        "meta": "",
+        "source": "tiktok",
+        "tiktok_id": "7634321801778122005",
+        "poster": "",
+    },
+    {
+        "title": "",
+        "meta": "",
+        "source": "tiktok",
+        "tiktok_id": "7632851651103116565",
         "poster": "",
     },
 ]
@@ -62,10 +97,19 @@ def _prepare_videos(videos):
         youtube_id = (item.get("youtube_id") or "").strip()
         src = (item.get("src") or "").strip()
 
+        tiktok_id = (item.get("tiktok_id") or "").strip()
+
         item["source"] = source
         item["youtube_id"] = youtube_id
+        item["tiktok_id"] = tiktok_id
         item["src"] = src
-        item["ready"] = bool(youtube_id) if source == "youtube" else bool(src)
+
+        if source == "youtube":
+            item["ready"] = bool(youtube_id)
+        elif source == "tiktok":
+            item["ready"] = bool(tiktok_id)
+        else:
+            item["ready"] = bool(src)
 
         if not item.get("poster") and source == "youtube" and youtube_id:
             item["poster"] = f"https://i.ytimg.com/vi/{youtube_id}/hqdefault.jpg"
@@ -82,4 +126,6 @@ def index(request):
 def portfolio(request):
     return render(request, 'core/portfolio.html', {
         'video_projects': _prepare_videos(VIDEO_PROJECTS),
+        'tiktok_projects': _prepare_videos(TIKTOK_PROJECTS),
+        'tiktok_handle': TIKTOK_HANDLE,
     })

@@ -443,6 +443,18 @@ body::after {
     transform: translateX(3px);
 }
 
+/* a line of context that sits under a section title */
+.section-note {
+    margin: -8px 0 16px;
+
+    font-family: "Manrope", sans-serif;
+    font-weight: 300;
+    font-size: 0.8rem;
+    letter-spacing: 0.3px;
+
+    color: rgba(255, 255, 255, 0.45);
+}
+
 .project-group {
     display: flex;
     flex-direction: column;
@@ -1229,6 +1241,11 @@ body::after {
     .section-link {
         font-size: 0.66rem;
         padding: 3px 10px;
+    }
+
+    .section-note {
+        font-size: 0.74rem;
+        margin: -6px 0 14px;
     }
 
     .video-play {

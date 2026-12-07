@@ -37,7 +37,7 @@ from django.shortcuts import render
 VIDEO_PROJECTS = [
     {
         "title": "searching for meaning",
-        "meta": "4K · Premiere Pro",
+        "meta": "4K · Premiere Pro · Sony Alpha A7 IV + Sigma 24-70mm",
         "source": "youtube",
         "youtube_id": "Q7v5ZmaztHI",
         "src": "",
@@ -45,7 +45,7 @@ VIDEO_PROJECTS = [
     },
     {
         "title": "under the streets of Munich",
-        "meta": "4K · Premiere Pro",
+        "meta": "4K · Premiere Pro · Sony Alpha A7 IV + Sigma 24-70mm",
         "source": "youtube",
         "youtube_id": "r10VwDJdUgE",
         "src": "",
@@ -53,7 +53,7 @@ VIDEO_PROJECTS = [
     },
     {
         "title": "solitude",
-        "meta": "4K · Premiere Pro",
+        "meta": "4K · Premiere Pro · Sony Alpha A7 IV + Sigma 24-70mm",
         "source": "youtube",
         "youtube_id": "RFh9nG1p0Ro",
         "src": "",
@@ -65,6 +65,7 @@ VIDEO_PROJECTS = [
 # The three most-watched clips from the TikTok channel. Same click-to-load
 # behaviour as above; these render as vertical 9:16 cards.
 TIKTOK_HANDLE = "sapijens7"
+TIKTOK_NOTE = "Midjourney for video and ElevenLabs for audio"
 
 TIKTOK_PROJECTS = [
     {
@@ -147,4 +148,5 @@ def portfolio(request):
         'video_projects': _prepare_videos(VIDEO_PROJECTS),
         'tiktok_projects': _prepare_videos(TIKTOK_PROJECTS),
         'tiktok_handle': TIKTOK_HANDLE,
+        'tiktok_note': TIKTOK_NOTE,
     })

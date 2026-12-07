@@ -194,6 +194,8 @@ Docker, Kubernetes & OpenShift
             </a>
         </p>
 
+        {% if tiktok_note %}<p class="section-note">{{ tiktok_note }}</p>{% endif %}
+
         <div class="videos videos--vertical">
             {% for video in tiktok_projects %}
                 {% include "core/_video_card.html" with vertical=True %}

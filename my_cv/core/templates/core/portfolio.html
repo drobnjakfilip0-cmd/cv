@@ -61,8 +61,10 @@
     </p>
             </div>
 
-            <!-- PROJECTS -->
-            <div class="projects">
+            <!-- PROGRAMMING PROJECTS -->
+            <div class="project-group">
+                <p class="section-title">Programming Projects</p>
+                <div class="projects">
 
                 <div class="project">
                     <span class="project-num">01</span>
@@ -103,6 +105,7 @@
                     </div>
                 </div>
 
+                </div>
             </div>
 
         </div>
@@ -170,6 +173,54 @@ Docker, Kubernetes & OpenShift
             </div>
     </div>
 
+    <!-- VIDEO PROJECTS -->
+    <div class="grid-video">
+        <p class="section-title">Video Projects</p>
+
+        <div class="videos">
+            {% for video in video_projects %}
+            <article class="video-card {% if not video.ready %}video-card--soon{% endif %}">
+
+                <div class="video-frame"
+                     {% if video.ready %}
+                     data-video
+                     data-source="{{ video.source }}"
+                     data-id="{{ video.youtube_id }}"
+                     data-src="{{ video.src }}"
+                     role="button"
+                     tabindex="0"
+                     aria-label="Play {{ video.title }}"
+                     {% endif %}>
+
+                    {% if video.poster %}
+                    <img class="video-poster"
+                         src="{{ video.poster }}"
+                         alt="{{ video.title }}"
+                         loading="lazy"
+                         decoding="async">
+                    {% else %}
+                    <div class="video-poster video-poster--empty" aria-hidden="true"></div>
+                    {% endif %}
+
+                    {% if video.ready %}
+                    <span class="video-play" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.54.84l9.2-6.5a1 1 0 0 0 0-1.68l-9.2-6.5A1 1 0 0 0 8 5.5z"/></svg>
+                    </span>
+                    {% else %}
+                    <span class="video-soon">Coming soon</span>
+                    {% endif %}
+                </div>
+
+                <div class="video-info">
+                    <h3>{{ video.title }}</h3>
+                    {% if video.meta %}<p>{{ video.meta }}</p>{% endif %}
+                </div>
+
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+
     <!-- SKILLS -->
     <div class="grid2">
         <p class="skills-label">Skills</p>
@@ -206,9 +257,18 @@ Docker, Kubernetes & OpenShift
 
 <div class="icons" data-skill>
     <span>Photoshop</span>
-    <img src="{% static 'core/icons/ps-small.svg' %}">
+    <img src="{% static 'core/icons/ps-small.svg' %}" alt="Photoshop">
 </div>
-        
+
+<div class="icons" data-skill>
+    <span>Premiere Pro</span>
+    <img src="{% static 'core/icons/premiere.svg' %}" alt="Adobe Premiere Pro">
+</div>
+
+<div class="icons" data-skill>
+    <span>After Effects</span>
+    <img src="{% static 'core/icons/aftereffects.svg' %}" alt="Adobe After Effects">
+</div>
 
     </div>
 
@@ -236,6 +296,60 @@ if (!isTouch) {
         });
     });
 }
+
+
+/* ---------------------------------------------------------------
+   VIDEO PROJECTS — click-to-load.
+   The page ships only a poster image; the real player (YouTube
+   iframe or <video>) is created on the first click, so nothing
+   heavy is downloaded until a visitor actually asks for it.
+---------------------------------------------------------------- */
+document.querySelectorAll("[data-video]").forEach(frame => {
+
+    function load() {
+        if (frame.dataset.loaded) return;
+        frame.dataset.loaded = "1";
+
+        const source = frame.dataset.source;
+
+        if (source === "youtube" && frame.dataset.id) {
+            const iframe = document.createElement("iframe");
+            iframe.src =
+                "https://www.youtube-nocookie.com/embed/" +
+                encodeURIComponent(frame.dataset.id) +
+                "?autoplay=1&rel=0&modestbranding=1&playsinline=1";
+            iframe.title = frame.getAttribute("aria-label") || "Video";
+            iframe.allow =
+                "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+            iframe.allowFullscreen = true;
+            iframe.loading = "lazy";
+            frame.replaceChildren(iframe);
+            return;
+        }
+
+        if (frame.dataset.src) {
+            const video = document.createElement("video");
+            video.src = frame.dataset.src;
+            video.controls = true;
+            video.autoplay = true;
+            video.playsInline = true;
+            video.preload = "none";
+            const poster = frame.querySelector(".video-poster");
+            if (poster && poster.tagName === "IMG") video.poster = poster.src;
+            frame.replaceChildren(video);
+            video.play().catch(() => {});
+        }
+    }
+
+    frame.addEventListener("click", load);
+    frame.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            e.stopPropagation();   /* don't let Space reach the music toggle */
+            load();
+        }
+    });
+});
 
 
 const musicbtn = document.getElementById('musicbtn');

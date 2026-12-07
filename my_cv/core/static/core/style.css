@@ -356,6 +356,12 @@ body::after {
     text-transform: uppercase;
     color: rgba(255, 255, 255, 0.7);
     text-align: center;
+
+    /* two-word labels (Premiere Pro / After Effects) wrap instead of overflowing */
+    line-height: 1.35;
+    max-width: 100%;
+    text-wrap: balance;
+    overflow-wrap: break-word;
 }
 
 
@@ -997,6 +1003,12 @@ button:hover {
     .slider .tech-slide {
         width: 170px;
         padding: 20px;
+        gap: 12px;
+    }
+
+    .slider .tech-slide span {
+        font-size: 0.7rem;
+        letter-spacing: 1.8px;
     }
 
     .slider .tech-slide.prev {
@@ -1065,6 +1077,12 @@ button:hover {
         width: 150px;
         padding: 16px;
         border-radius: 14px;
+        gap: 10px;
+    }
+
+    .slider .tech-slide span {
+        font-size: 0.64rem;
+        letter-spacing: 1.2px;
     }
 
     .slider .tech-slide.prev,
@@ -1137,6 +1155,12 @@ button:hover {
     .slider .tech-slide {
         width: 130px;
         padding: 14px;
+        gap: 8px;
+    }
+
+    .slider .tech-slide span {
+        font-size: 0.58rem;
+        letter-spacing: 0.8px;
     }
 
     h1 {

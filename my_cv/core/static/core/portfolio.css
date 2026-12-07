@@ -17,15 +17,61 @@ body {
 
     padding: 30px;
 
-    background:
-        url("https://res.cloudinary.com/dt5z2gs3c/image/upload/v1781125315/ja-hero_tmfy4w.jpg")
-        center center / cover
-        no-repeat fixed;
+    background: #05020f;
 
     font-family: "Inter", sans-serif;
 
     overflow-x: hidden;
     overflow-y: auto;
+}
+
+/* HERO BACKDROP
+   A fixed, viewport-sized layer instead of `background-attachment: fixed`
+   on <body>. Mobile browsers ignore `fixed` and fall back to `scroll`,
+   which sizes `cover` against the WHOLE document — so the longer the page
+   got, the harder the photo was zoomed in. This layer is always exactly
+   one viewport, no matter how long the page is. */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background:
+        url("https://res.cloudinary.com/dt5z2gs3c/image/upload/v1781125315/ja-hero_tmfy4w.jpg")
+        58% 30% / cover
+        no-repeat;
+
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* On a portrait screen `cover` blows the 16:9 image up several times over
+   and leaves a random crop sitting behind the text. Show the whole
+   illustration as a band across the top instead and fade it into the dark
+   base. The layer's height is tied to the band's own height
+   (128% of 100vw at 16:9 ≈ 72vw) so the fade always lands inside the
+   image and never leaves a hard edge. */
+@media (max-width: 980px) {
+    body::before {
+        inset: 0 0 auto 0;
+        height: 72vw;
+
+        background-size: 128% auto;
+        background-position: 26% top;
+
+        -webkit-mask-image: linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 1) 0%,
+            rgba(0, 0, 0, 1) 42%,
+            rgba(0, 0, 0, 0) 100%
+        );
+        mask-image: linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 1) 0%,
+            rgba(0, 0, 0, 1) 42%,
+            rgba(0, 0, 0, 0) 100%
+        );
+    }
 }
 
 /* CINEMATIC OVERLAY */

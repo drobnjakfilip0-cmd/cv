@@ -1,4 +1,5 @@
 from django.shortcuts import render
+from django.templatetags.static import static
 
 
 # ---------------------------------------------------------------------------
@@ -23,9 +24,14 @@ from django.shortcuts import render
 #
 #   "source": "tiktok"    -> set "tiktok_id" to the long number in the URL
 #                            (.../@sapijens7/video/7123456789012345678).
-#                            TikTok serves no predictable thumbnail URL, so a
-#                            card with no "poster" shows a branded tile instead
-#                            of a still; set "poster" to override it.
+#                            TikTok serves no predictable thumbnail URL — the
+#                            ones on its pages are signed and expire in ~48h —
+#                            so the covers are saved under static/core/tiktok/
+#                            and named in "poster". Leave "poster" empty and
+#                            the card falls back to a branded tile.
+#
+# "poster" is either a full URL or a path inside the static files, such as
+# "core/tiktok/name.jpg" — the latter is run through staticfiles for you.
 #
 # "views" is optional and becomes the meta line ("99K views"). It is a snapshot
 # typed in by hand, not a live figure — TikTok has no public counter API — so
@@ -79,21 +85,21 @@ TIKTOK_PROJECTS = [
         "views": 99000,
         "source": "tiktok",
         "tiktok_id": "7633829243977239829",
-        "poster": "",
+        "poster": "core/tiktok/zmajeva-kugla.jpg",
     },
     {
         "title": "Marik vs Marik. \U0001F4DC",
         "views": 93700,
         "source": "tiktok",
         "tiktok_id": "7634321801778122005",
-        "poster": "",
+        "poster": "core/tiktok/marik.jpg",
     },
     {
         "title": "Ita\u010di U\u010diha!",
         "views": 72800,
         "source": "tiktok",
         "tiktok_id": "7632851651103116565",
-        "poster": "",
+        "poster": "core/tiktok/itaci.jpg",
     },
 ]
 
@@ -133,7 +139,13 @@ def _prepare_videos(videos):
         else:
             item["ready"] = bool(src)
 
-        if not item.get("poster") and source == "youtube" and youtube_id:
+        poster = (item.get("poster") or "").strip()
+        if poster and not poster.startswith(("http://", "https://", "/")):
+            # a path inside the static files rather than a remote URL
+            poster = static(poster)
+        item["poster"] = poster
+
+        if not item["poster"] and source == "youtube" and youtube_id:
             item["poster"] = f"https://i.ytimg.com/vi/{youtube_id}/hqdefault.jpg"
 
         # shown as a badge over the tile, not in the footer line

@@ -36,18 +36,20 @@ from django.shortcuts import render
 # ---------------------------------------------------------------------------
 VIDEO_PROJECTS = [
     {
-        "title": "searching for meaning",
-        "meta": "4K · Premiere Pro",
-        "source": "youtube",
-        "youtube_id": "Q7v5ZmaztHI",
-        "src": "",
-        "poster": "",
-    },
-    {
         "title": "under the streets of Munich",
         "meta": "4K · Premiere Pro",
         "source": "youtube",
         "youtube_id": "r10VwDJdUgE",
+        "si": "08TjBVP57QMXC0Z-",
+        "src": "",
+        "poster": "",
+    },
+    {
+        "title": "searching for meaning",
+        "meta": "4K · Premiere Pro",
+        "source": "youtube",
+        "youtube_id": "Q7v5ZmaztHI",
+        "si": "oXsTA5rp8diVW3R2",
         "src": "",
         "poster": "",
     },
@@ -56,6 +58,7 @@ VIDEO_PROJECTS = [
         "meta": "4K · Premiere Pro",
         "source": "youtube",
         "youtube_id": "RFh9nG1p0Ro",
+        "si": "JgU-0QujnAnGOyaB",
         "src": "",
         "poster": "",
     },
@@ -121,6 +124,7 @@ def _prepare_videos(videos):
         item["youtube_id"] = youtube_id
         item["tiktok_id"] = tiktok_id
         item["src"] = src
+        item["si"] = (item.get("si") or "").strip()
 
         if source == "youtube":
             item["ready"] = bool(youtube_id)
@@ -132,9 +136,9 @@ def _prepare_videos(videos):
         if not item.get("poster") and source == "youtube" and youtube_id:
             item["poster"] = f"https://i.ytimg.com/vi/{youtube_id}/hqdefault.jpg"
 
+        # shown as a badge over the tile, not in the footer line
         views = item.get("views")
-        if views and not item.get("meta"):
-            item["meta"] = f"{_format_views(views)} views"
+        item["views_label"] = _format_views(views) if views else ""
         item.setdefault("meta", "")
 
         prepared.append(item)

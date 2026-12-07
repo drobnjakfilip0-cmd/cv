@@ -12,6 +12,7 @@ portfolio.html. Context: `video` (from _prepare_videos) and optional
          data-source="{{ video.source }}"
          data-id="{% if video.source == 'tiktok' %}{{ video.tiktok_id }}{% else %}{{ video.youtube_id }}{% endif %}"
          data-src="{{ video.src }}"
+         data-si="{{ video.si }}"
          role="button"
          tabindex="0"
          aria-label="Play {{ video.title|default:'video' }}"
@@ -39,6 +40,13 @@ portfolio.html. Context: `video` (from _prepare_videos) and optional
         </span>
         {% else %}
         <span class="video-soon">Coming soon</span>
+        {% endif %}
+
+        {% if video.views_label %}
+        <span class="video-views">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.54.84l9.2-6.5a1 1 0 0 0 0-1.68l-9.2-6.5A1 1 0 0 0 8 5.5z"/></svg>
+            {{ video.views_label }}
+        </span>
         {% endif %}
     </div>
 

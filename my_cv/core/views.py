@@ -27,6 +27,10 @@ from django.shortcuts import render
 #                            card with no "poster" shows a branded tile instead
 #                            of a still; set "poster" to override it.
 #
+# "views" is optional and becomes the meta line ("99K views"). It is a snapshot
+# typed in by hand, not a live figure — TikTok has no public counter API — so
+# it drifts as the clip keeps playing. Re-read it off the post now and then.
+#
 # "meta" is the small line under the title. Leave both ids empty and the card
 # renders as a tasteful "Coming soon" tile.
 # ---------------------------------------------------------------------------
@@ -64,27 +68,37 @@ TIKTOK_HANDLE = "sapijens7"
 
 TIKTOK_PROJECTS = [
     {
-        "title": "",
-        "meta": "",
+        "title": "Zmajeva kugla. \U0001F409",
+        "views": 99000,
         "source": "tiktok",
         "tiktok_id": "7633829243977239829",
         "poster": "",
     },
     {
-        "title": "",
-        "meta": "",
+        "title": "Marik vs Marik. \U0001F4DC",
+        "views": 93700,
         "source": "tiktok",
         "tiktok_id": "7634321801778122005",
         "poster": "",
     },
     {
-        "title": "",
-        "meta": "",
+        "title": "Ita\u010di U\u010diha!",
+        "views": 72800,
         "source": "tiktok",
         "tiktok_id": "7632851651103116565",
         "poster": "",
     },
 ]
+
+
+def _format_views(count):
+    """1234 -> '1.2K', 99000 -> '99K', 2400000 -> '2.4M'."""
+    for limit, suffix in ((1_000_000, "M"), (1_000, "K")):
+        if count >= limit:
+            scaled = count / limit
+            # drop the decimal when it rounds to a whole number (99.0K -> 99K)
+            return f"{scaled:.0f}{suffix}" if abs(scaled - round(scaled)) < 0.05 else f"{scaled:.1f}{suffix}"
+    return str(count)
 
 
 def _prepare_videos(videos):
@@ -113,6 +127,11 @@ def _prepare_videos(videos):
 
         if not item.get("poster") and source == "youtube" and youtube_id:
             item["poster"] = f"https://i.ytimg.com/vi/{youtube_id}/hqdefault.jpg"
+
+        views = item.get("views")
+        if views and not item.get("meta"):
+            item["meta"] = f"{_format_views(views)} views"
+        item.setdefault("meta", "")
 
         prepared.append(item)
 
